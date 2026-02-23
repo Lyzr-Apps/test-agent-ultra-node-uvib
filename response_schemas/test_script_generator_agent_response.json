@@ -1,0 +1,38 @@
+{
+  "agent_name": "Test Script Generator Agent",
+  "agent_id": "699bd127336f11cbaf47f149",
+  "description": "Converts generated test cases into executable automated test scripts (Playwright, Cypress, or Pytest format) with assertions, setup/teardown, and data fixtures",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scripts": [
+      {
+        "filename": "string",
+        "language": "string",
+        "framework": "string",
+        "content": "string",
+        "test_count": "number"
+      }
+    ],
+    "framework_used": "string",
+    "total_scripts": "number",
+    "total_tests": "number",
+    "setup_instructions": "string"
+  },
+  "example_response": {
+    "scripts": [
+      {
+        "filename": "sample string",
+        "language": "sample string",
+        "framework": "sample string",
+        "content": "sample string",
+        "test_count": 0
+      }
+    ],
+    "framework_used": "sample string",
+    "total_scripts": 0,
+    "total_tests": 0,
+    "setup_instructions": "sample string"
+  }
+}

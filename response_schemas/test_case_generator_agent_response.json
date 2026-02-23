@@ -1,0 +1,52 @@
+{
+  "agent_name": "Test Case Generator Agent",
+  "agent_id": "699bd127336f11cbaf47f147",
+  "description": "Takes structured requirements and generates comprehensive E2E test cases covering happy paths, edge cases, boundary conditions, negative scenarios, and integration points",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "test_cases": [
+      {
+        "id": "string",
+        "title": "string",
+        "category": "string",
+        "priority": "string",
+        "preconditions": "string",
+        "steps": ["string"],
+        "expected_result": "string",
+        "requirement_ref": "string"
+      }
+    ],
+    "total_cases": "number",
+    "coverage_summary": "string",
+    "categories_breakdown": {
+      "happy_path": "number",
+      "edge_case": "number",
+      "negative": "number",
+      "integration": "number"
+    }
+  },
+  "example_response": {
+    "test_cases": [
+      {
+        "id": "sample string",
+        "title": "sample string",
+        "category": "sample string",
+        "priority": "sample string",
+        "preconditions": "sample string",
+        "steps": ["sample string"],
+        "expected_result": "sample string",
+        "requirement_ref": "sample string"
+      }
+    ],
+    "total_cases": 0,
+    "coverage_summary": "sample string",
+    "categories_breakdown": {
+      "happy_path": 0,
+      "edge_case": 0,
+      "negative": 0,
+      "integration": 0
+    }
+  }
+}

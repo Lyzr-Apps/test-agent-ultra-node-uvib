@@ -1,0 +1,38 @@
+{
+  "agent_name": "GitHub Commit Agent",
+  "agent_id": "699bd15d336f11cbaf47f14d",
+  "description": "After user reviews and approves the generated artifacts, commits test case files, automated scripts, and the QA coverage report to the specified GitHub repository and branch with a descriptive commit message",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "commit_status": "string",
+    "commit_sha": "string",
+    "commit_url": "string",
+    "commit_message": "string",
+    "files_committed": [
+      {
+        "path": "string",
+        "type": "string"
+      }
+    ],
+    "repository": "string",
+    "branch": "string",
+    "total_files": "number"
+  },
+  "example_response": {
+    "commit_status": "sample string",
+    "commit_sha": "sample string",
+    "commit_url": "sample string",
+    "commit_message": "sample string",
+    "files_committed": [
+      {
+        "path": "sample string",
+        "type": "sample string"
+      }
+    ],
+    "repository": "sample string",
+    "branch": "sample string",
+    "total_files": 0
+  }
+}

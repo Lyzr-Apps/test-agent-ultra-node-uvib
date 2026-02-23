@@ -1,0 +1,116 @@
+{
+  "app_name": "TestForge AI Test Case Generator & Committer",
+  "agents": [
+    {
+      "agent_id": "699bd137e0f235278b947193",
+      "name": "Requirements Fetcher Agent",
+      "role": "Requirements Parser and Data Fetcher",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["NOTION_FETCH_DATA", "NOTION_FETCH_BLOCK_CONTENTS", "NOTION_SEARCH_NOTION_PAGE"],
+      "tool_source": "composio",
+      "managed_by": "699bd14ccdfd71b8f1835eaa",
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "699bd127336f11cbaf47f147",
+      "name": "Test Case Generator Agent",
+      "role": "E2E Test Case Specialist",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": [],
+      "managed_by": "699bd14ccdfd71b8f1835eaa",
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "699bd127336f11cbaf47f149",
+      "name": "Test Script Generator Agent",
+      "role": "Test Automation Script Writer",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_by": "699bd14ccdfd71b8f1835eaa",
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "699bd14ccdfd71b8f1835eaa",
+      "name": "Test Generation Coordinator",
+      "role": "Test Generation Workflow Orchestrator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        "699bd137e0f235278b947193",
+        "699bd127336f11cbaf47f147",
+        "699bd127336f11cbaf47f149"
+      ],
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "699bd15d336f11cbaf47f14d",
+      "name": "GitHub Commit Agent",
+      "role": "GitHub Repository Commit Specialist",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GITHUB_CREATE_A_COMMIT_COMMENT", "GITHUB_CREATE_AN_ISSUE"],
+      "tool_source": "composio",
+      "voice_config": null,
+      "image_output_config": null,
+      "file_output": false
+    }
+  ],
+  "workflow": {
+    "pattern": "manager-subagent + independent",
+    "manager_agent_id": "699bd14ccdfd71b8f1835eaa",
+    "sub_agent_ids": [
+      "699bd137e0f235278b947193",
+      "699bd127336f11cbaf47f147",
+      "699bd127336f11cbaf47f149"
+    ],
+    "independent_agent_ids": [
+      "699bd15d336f11cbaf47f14d"
+    ]
+  },
+  "response_schemas": {
+    "requirements_fetcher_agent": "response_schemas/requirements_fetcher_agent_response.json",
+    "test_case_generator_agent": "response_schemas/test_case_generator_agent_response.json",
+    "test_script_generator_agent": "response_schemas/test_script_generator_agent_response.json",
+    "test_generation_coordinator": "response_schemas/test_generation_coordinator_response.json",
+    "github_commit_agent": "response_schemas/github_commit_agent_response.json"
+  },
+  "integrations": {
+    "notion": {
+      "tool_source": "composio",
+      "actions": ["NOTION_FETCH_DATA", "NOTION_FETCH_BLOCK_CONTENTS", "NOTION_SEARCH_NOTION_PAGE"],
+      "used_by": "699bd137e0f235278b947193"
+    },
+    "github": {
+      "tool_source": "composio",
+      "actions": ["GITHUB_CREATE_A_COMMIT_COMMENT", "GITHUB_CREATE_AN_ISSUE"],
+      "used_by": "699bd15d336f11cbaf47f14d"
+    }
+  }
+}

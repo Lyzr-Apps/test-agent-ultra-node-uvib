@@ -1,0 +1,36 @@
+{
+  "agent_name": "Requirements Fetcher Agent",
+  "agent_id": "699bd137e0f235278b947193",
+  "description": "Connects to Notion to fetch the selected requirements page, parses content into structured requirement blocks (feature descriptions, acceptance criteria, user flows) for downstream agents",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "requirements": [
+      {
+        "feature_name": "string",
+        "description": "string",
+        "acceptance_criteria": ["string"],
+        "user_flows": ["string"],
+        "edge_cases": ["string"]
+      }
+    ],
+    "page_title": "string",
+    "total_requirements": "number",
+    "parsing_notes": "string"
+  },
+  "example_response": {
+    "requirements": [
+      {
+        "feature_name": "sample string",
+        "description": "sample string",
+        "acceptance_criteria": ["sample string"],
+        "user_flows": ["sample string"],
+        "edge_cases": ["sample string"]
+      }
+    ],
+    "page_title": "sample string",
+    "total_requirements": 0,
+    "parsing_notes": "sample string"
+  }
+}

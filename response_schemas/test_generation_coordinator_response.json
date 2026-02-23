@@ -1,0 +1,98 @@
+{
+  "agent_name": "Test Generation Coordinator",
+  "agent_id": "699bd14ccdfd71b8f1835eaa",
+  "description": "Orchestrates the end-to-end workflow: routes Notion page data to the requirements parser, coordinates test case and script generation sub-agents, and aggregates all outputs into a unified review package (test cases, scripts, QA report)",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "requirements_summary": {
+      "page_title": "string",
+      "total_requirements": "number",
+      "features_list": [
+        "string"
+      ]
+    },
+    "test_cases": [
+      {
+        "id": "string",
+        "title": "string",
+        "category": "string",
+        "priority": "string",
+        "steps": [
+          "string"
+        ],
+        "expected_result": "string"
+      }
+    ],
+    "scripts": [
+      {
+        "filename": "string",
+        "language": "string",
+        "content": "string",
+        "test_count": "number"
+      }
+    ],
+    "qa_report": {
+      "total_test_cases": "number",
+      "happy_path_count": "number",
+      "edge_case_count": "number",
+      "negative_case_count": "number",
+      "integration_case_count": "number",
+      "coverage_percentage": "number",
+      "risk_areas": [
+        "string"
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "framework_used": "string",
+    "generation_status": "string"
+  },
+  "example_response": {
+    "requirements_summary": {
+      "page_title": "sample string",
+      "total_requirements": 0,
+      "features_list": [
+        "sample string"
+      ]
+    },
+    "test_cases": [
+      {
+        "id": "sample string",
+        "title": "sample string",
+        "category": "sample string",
+        "priority": "sample string",
+        "steps": [
+          "sample string"
+        ],
+        "expected_result": "sample string"
+      }
+    ],
+    "scripts": [
+      {
+        "filename": "sample string",
+        "language": "sample string",
+        "content": "sample string",
+        "test_count": 0
+      }
+    ],
+    "qa_report": {
+      "total_test_cases": 0,
+      "happy_path_count": 0,
+      "edge_case_count": 0,
+      "negative_case_count": 0,
+      "integration_case_count": 0,
+      "coverage_percentage": 0,
+      "risk_areas": [
+        "sample string"
+      ],
+      "recommendations": [
+        "sample string"
+      ]
+    },
+    "framework_used": "sample string",
+    "generation_status": "sample string"
+  }
+}
